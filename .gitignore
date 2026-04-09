@@ -1,0 +1,4 @@
+/founder/
+.vercel/
+node_modules/
+responsive-*.png

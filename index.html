@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bee Queen of Kashmir | Premium Kashmiri Honey</title>
+  <meta name="description" content="Bee Queen of Kashmir is a women-led premium Kashmiri honey brand from Pampore, founded by Sania Zehra." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            honey: '#D9A21B',
+            pollen: '#F7C948',
+            meadow: '#285A3A',
+            leaf: '#3F7B4F',
+            petal: '#F7F2E4',
+            ink: '#1F2A24'
+          },
+          fontFamily: {
+            display: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 18px 50px rgba(31, 42, 36, 0.12)',
+            glow: '0 14px 34px rgba(217, 162, 27, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      color: #1F2A24;
+      background:
+        radial-gradient(circle at top left, rgba(247, 201, 72, 0.2), transparent 28rem),
+        linear-gradient(180deg, #FFFCF2 0%, #FFFFFF 42%, #F8FBF5 100%);
+    }
+    .hero-bg {
+      background-image:
+        linear-gradient(90deg, rgba(20, 45, 31, 0.78) 0%, rgba(20, 45, 31, 0.52) 52%, rgba(20, 45, 31, 0.18) 100%),
+        url('https://images.pexels.com/photos/8303558/pexels-photo-8303558.jpeg?auto=compress&cs=tinysrgb&w=1800');
+      background-size: cover;
+      background-position: center;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .honeycomb {
+      background-image:
+        linear-gradient(30deg, rgba(217,162,27,.13) 12%, transparent 12.5%, transparent 87%, rgba(217,162,27,.13) 87.5%, rgba(217,162,27,.13)),
+        linear-gradient(150deg, rgba(217,162,27,.13) 12%, transparent 12.5%, transparent 87%, rgba(217,162,27,.13) 87.5%, rgba(217,162,27,.13)),
+        linear-gradient(60deg, rgba(63,123,79,.08) 25%, transparent 25.5%, transparent 75%, rgba(63,123,79,.08) 75%, rgba(63,123,79,.08));
+      background-position: 0 0, 0 0, 0 0;
+      background-size: 44px 76px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #cartRoot { pointer-events: none; }
+    #cartRoot.cart-open { pointer-events: auto; }
+    .cart-panel {
+      transform: translateX(100%);
+      transition: transform 320ms ease;
+    }
+    .cart-open .cart-panel { transform: translateX(0); }
+    .cart-open .cart-backdrop { opacity: 1; pointer-events: auto; }
+    .cart-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      animation: confetti 1100ms ease-out forwards;
+    }
+    @keyframes confetti {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--x), var(--y), 0) rotate(360deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .cart-panel, .cart-backdrop, .confetti-piece { transition: none; animation: none; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <div class="bg-meadow text-white text-center text-xs sm:text-sm px-4 py-2">
+    Demo for Bee Queen of Kashmir – Ready to deploy on Netlify/Vercel
+  </div>
+
+  <div class="bg-pollen/95 text-ink text-center text-xs sm:text-sm px-4 py-2">
+    100% Pure | PAN-India Delivery | Women-Led Brand | WhatsApp Orders: 8082704515 / 9622055250
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-honey/20 bg-white/90 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#home" class="flex items-center gap-3" aria-label="Bee Queen of Kashmir home">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-honey text-lg text-white shadow-glow">BQ</span>
+        <span>
+          <span class="block font-display text-lg leading-tight text-meadow">Bee Queen of Kashmir</span>
+          <span class="block text-xs uppercase tracking-[0.18em] text-leaf">Pampore Honey</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-7 text-sm font-medium text-ink lg:flex">
+        <a class="nav-link hover:text-honey" href="#story">Story</a>
+        <a class="nav-link hover:text-honey" href="#shop">Shop</a>
+        <a class="nav-link hover:text-honey" href="#values">Values</a>
+        <a class="nav-link hover:text-honey" href="#testimonials">Reviews</a>
+        <a class="nav-link hover:text-honey" href="#contact">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/918082704515" target="_blank" rel="noopener" class="hidden rounded-lg border border-meadow px-4 py-2 text-sm font-semibold text-meadow transition hover:bg-meadow hover:text-white sm:inline-flex">WhatsApp</a>
+        <button id="cartButton" class="relative rounded-lg bg-meadow px-4 py-2 text-sm font-semibold text-white transition hover:bg-leaf" type="button" aria-label="Open cart">
+          Cart
+          <span id="cartBadge" class="absolute -right-2 -top-2 hidden min-w-6 rounded-full bg-honey px-1.5 py-0.5 text-xs text-white">0</span>
+        </button>
+        <button id="menuButton" class="rounded-lg border border-honey/40 p-2 lg:hidden" type="button" aria-label="Open menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-honey/20 bg-white px-4 py-3 lg:hidden">
+      <div class="grid gap-2 text-sm font-semibold">
+        <a class="mobile-link rounded-lg px-3 py-2 hover:bg-petal" href="#story">Our Story</a>
+        <a class="mobile-link rounded-lg px-3 py-2 hover:bg-petal" href="#shop">Shop Products</a>
+        <a class="mobile-link rounded-lg px-3 py-2 hover:bg-petal" href="#values">Why Choose Us</a>
+        <a class="mobile-link rounded-lg px-3 py-2 hover:bg-petal" href="#testimonials">Testimonials</a>
+        <a class="mobile-link rounded-lg px-3 py-2 hover:bg-petal" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero-bg relative min-h-[86vh] overflow-hidden">
+      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent"></div>
+      <div class="mx-auto flex min-h-[86vh] max-w-7xl items-center px-4 py-20 sm:px-6 lg:px-8">
+        <div class="max-w-3xl text-white reveal">
+          <p class="mb-4 inline-flex rounded-lg border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] backdrop-blur">From Pampore, Kashmir</p>
+          <h1 class="font-display text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">Pure Kashmir Honey, harvested with love.</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-white/90 sm:text-xl">From the hives of Kashmir to your home. Raw, organic, halal, unadulterated honey and honey-based natural care by Sania Zehra, Kashmir Valley's first female beekeeper.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#shop" class="rounded-lg bg-honey px-7 py-4 text-center text-base font-bold text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-pollen hover:text-ink">Shop Now</a>
+            <a href="https://wa.me/918082704515?text=Assalamualaikum%20Bee%20Queen%20of%20Kashmir%2C%20I%20would%20like%20to%20order%20premium%20Kashmiri%20honey." target="_blank" rel="noopener" class="rounded-lg border border-white/60 bg-white/10 px-7 py-4 text-center text-base font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white hover:text-meadow">WhatsApp Us</a>
+          </div>
+          <p class="mt-5 text-sm text-white/80">Trusted by families across India | PAN-India home delivery | Direct from Pampore hives</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative -mt-10 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-6xl gap-3 rounded-lg border border-honey/20 bg-white p-4 shadow-soft sm:grid-cols-3">
+        <div class="flex items-center gap-3 rounded-lg bg-petal p-4">
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-honey/15 text-xl">✦</span>
+          <span><strong class="block text-meadow">100% Pure</strong><small class="text-ink/70">Raw Kashmiri honey</small></span>
+        </div>
+        <div class="flex items-center gap-3 rounded-lg bg-petal p-4">
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-honey/15 text-xl">✓</span>
+          <span><strong class="block text-meadow">Halal & Organic</strong><small class="text-ink/70">Unadulterated batches</small></span>
+        </div>
+        <div class="flex items-center gap-3 rounded-lg bg-petal p-4">
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-honey/15 text-xl">↗</span>
+          <span><strong class="block text-meadow">Women-Led</strong><small class="text-ink/70">Built by Sania Zehra</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="reveal">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-honey">Our Story</p>
+          <h2 class="mt-3 font-display text-4xl leading-tight text-meadow sm:text-5xl">A family legacy, carried forward by Kashmir's first female beekeeper.</h2>
+          <div class="mt-6 space-y-5 text-base leading-8 text-ink/75">
+            <p>Sania Zehra is a 23-year-old, the first female beekeeper in Kashmir Valley. She started in 2022 at age 20 with just 35 bee colonies in Pampore on her fathers legacy.</p>
+            <p>Now she manages 600–650+ colonies, produces around 6 quintals of premium honey per year, and earns about ₹2 lakh monthly. She turned a family beekeeping tradition into a thriving women-led organic business.</p>
+            <p>Bee Queen of Kashmir is rooted on the National Highway in Pampore, Jammu & Kashmir, where pure honey, Kashmiri pride, organic farming, and women empowerment meet in every jar.</p>
+          </div>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-lg border border-honey/25 bg-white p-5 shadow-sm">
+              <strong class="block text-3xl font-display text-meadow">35</strong>
+              <span class="text-sm text-ink/70">starting colonies</span>
+            </div>
+            <div class="rounded-lg border border-honey/25 bg-white p-5 shadow-sm">
+              <strong class="block text-3xl font-display text-meadow">600–650+</strong>
+              <span class="text-sm text-ink/70">colonies today</span>
+            </div>
+            <div class="rounded-lg border border-honey/25 bg-white p-5 shadow-sm">
+              <strong class="block text-3xl font-display text-meadow">6q</strong>
+              <span class="text-sm text-ink/70">premium honey yearly</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:gap-5">
+          <figure class="reveal overflow-hidden rounded-lg shadow-soft">
+            <img class="h-96 w-full object-cover transition duration-700 hover:scale-105" src="assets/founder/sania-zehra-honey-frame.jpg" alt="Sania Zehra, founder of Bee Queen of Kashmir, holding a bee frame" loading="lazy" />
+          </figure>
+          <div class="grid gap-4 lg:gap-5">
+            <figure class="reveal overflow-hidden rounded-lg shadow-soft">
+              <img class="h-44 w-full object-cover transition duration-700 hover:scale-105 sm:h-48" src="assets/founder/sania-zehra-beekeeping-field.jpg" alt="Sania Zehra in a beekeeping field with a honey frame" loading="lazy" />
+            </figure>
+            <div class="reveal rounded-lg bg-meadow p-6 text-white honeycomb">
+              <p class="font-display text-2xl">Pure Kashmir Honey | Harvested with Love, Delivered with Pride</p>
+              <p class="mt-4 text-sm leading-6 text-white/80">Family tradition, women-led enterprise, and raw honey from the valley's natural bloom.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="bg-petal/70 py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center reveal">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-honey">Shop</p>
+          <h2 class="mt-3 font-display text-4xl text-meadow sm:text-5xl">Premium honey and natural care from Kashmir.</h2>
+          <p class="mt-5 text-ink/70">Choose raw honey, comb honey, floral harvests, and honey-based cosmetics crafted for homes that value purity.</p>
+        </div>
+        <div id="productGrid" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <section id="values" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <div class="reveal">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-honey">Why Choose Us</p>
+          <h2 class="mt-3 font-display text-4xl text-meadow sm:text-5xl">Clean, proud, and direct from Kashmir.</h2>
+          <p class="mt-5 leading-8 text-ink/75">Every order carries the care of a family beekeeping tradition and the confidence of a young woman entrepreneur building an organic brand from Pampore to homes across India.</p>
+          <a href="#contact" class="mt-8 inline-flex rounded-lg bg-meadow px-6 py-3 font-bold text-white transition hover:bg-leaf">Order or Collaborate</a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="value-card reveal rounded-lg border border-honey/20 bg-white p-6 shadow-sm">
+            <span class="text-2xl">✦</span><h3 class="mt-4 font-display text-2xl text-meadow">Pure</h3><p class="mt-2 text-sm leading-6 text-ink/70">Raw, unadulterated Kashmiri honey with honest sourcing.</p>
+          </div>
+          <div class="value-card reveal rounded-lg border border-honey/20 bg-white p-6 shadow-sm">
+            <span class="text-2xl">✓</span><h3 class="mt-4 font-display text-2xl text-meadow">Halal</h3><p class="mt-2 text-sm leading-6 text-ink/70">Prepared with care for families who value trustworthy food.</p>
+          </div>
+          <div class="value-card reveal rounded-lg border border-honey/20 bg-white p-6 shadow-sm">
+            <span class="text-2xl">♀</span><h3 class="mt-4 font-display text-2xl text-meadow">Women-Led</h3><p class="mt-2 text-sm leading-6 text-ink/70">Founded and grown by Sania Zehra in Kashmir Valley.</p>
+          </div>
+          <div class="value-card reveal rounded-lg border border-honey/20 bg-white p-6 shadow-sm">
+            <span class="text-2xl">⌂</span><h3 class="mt-4 font-display text-2xl text-meadow">Direct From Farm</h3><p class="mt-2 text-sm leading-6 text-ink/70">From Pampore hives to your doorstep with fewer middle layers.</p>
+          </div>
+          <div class="value-card reveal rounded-lg border border-honey/20 bg-white p-6 shadow-sm">
+            <span class="text-2xl">↗</span><h3 class="mt-4 font-display text-2xl text-meadow">PAN-India Delivery</h3><p class="mt-2 text-sm leading-6 text-ink/70">Home delivery across India for honey lovers and gift orders.</p>
+          </div>
+          <div class="value-card reveal rounded-lg border border-honey/20 bg-white p-6 shadow-sm">
+            <span class="text-2xl">☘</span><h3 class="mt-4 font-display text-2xl text-meadow">Organic</h3><p class="mt-2 text-sm leading-6 text-ink/70">Natural harvests inspired by Kashmir's wild bloom and fields.</p>
+          </div>
+          <div class="value-card reveal rounded-lg border border-honey/20 bg-white p-6 shadow-sm sm:col-span-2">
+            <span class="text-2xl">◆</span><h3 class="mt-4 font-display text-2xl text-meadow">Family Legacy</h3><p class="mt-2 text-sm leading-6 text-ink/70">A father's beekeeping tradition now growing as a polished, women-led organic business.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="bg-meadow py-20 text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div class="reveal max-w-2xl">
+            <p class="text-sm font-bold uppercase tracking-[0.22em] text-pollen">Testimonials</p>
+            <h2 class="mt-3 font-display text-4xl sm:text-5xl">Warm words from honey-loving homes.</h2>
+          </div>
+          <a href="https://www.instagram.com/beequeenofkashmir" target="_blank" rel="noopener" class="reveal rounded-lg border border-white/30 px-5 py-3 text-sm font-bold transition hover:bg-white hover:text-meadow">Follow on Instagram</a>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <article class="reveal rounded-lg bg-white p-6 text-ink shadow-soft">
+            <p class="text-sm leading-7">"The acacia honey tastes so clean and floral. My family finished the jar in two weeks. Packaging felt premium too."</p>
+            <h3 class="mt-5 font-bold text-meadow">Aaliya R.</h3><span class="text-xs text-ink/60">Srinagar</span>
+          </article>
+          <article class="reveal rounded-lg bg-white p-6 text-ink shadow-soft">
+            <p class="text-sm leading-7">"Ordered on WhatsApp and got proper updates. The comb honey was a beautiful gift for my parents."</p>
+            <h3 class="mt-5 font-bold text-meadow">Mehvish K.</h3><span class="text-xs text-ink/60">Delhi</span>
+          </article>
+          <article class="reveal rounded-lg bg-white p-6 text-ink shadow-soft">
+            <p class="text-sm leading-7">"Love supporting a Kashmiri woman entrepreneur. The honey is thick, aromatic, and feels completely natural."</p>
+            <h3 class="mt-5 font-bold text-meadow">Sameer A.</h3><span class="text-xs text-ink/60">Mumbai</span>
+          </article>
+          <article class="reveal rounded-lg bg-white p-6 text-ink shadow-soft">
+            <p class="text-sm leading-7">"The face mask is gentle and the rose soap smells fresh. Added honey to my next order as well."</p>
+            <h3 class="mt-5 font-bold text-meadow">Nusrat H.</h3><span class="text-xs text-ink/60">Bengaluru</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="reveal">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-honey">Contact</p>
+          <h2 class="mt-3 font-display text-4xl text-meadow sm:text-5xl">Orders, gifting, and partnerships.</h2>
+          <p class="mt-5 leading-8 text-ink/75">WhatsApp for home delivery, bulk orders, natural cosmetic enquiries, or collaborations with Bee Queen of Kashmir.</p>
+          <div class="mt-8 grid gap-4">
+            <a href="https://wa.me/918082704515" target="_blank" rel="noopener" class="rounded-lg bg-meadow px-5 py-4 font-bold text-white transition hover:bg-leaf">WhatsApp / Order: 8082704515</a>
+            <a href="https://wa.me/919622055250" target="_blank" rel="noopener" class="rounded-lg border border-meadow px-5 py-4 font-bold text-meadow transition hover:bg-meadow hover:text-white">WhatsApp / Order: 9622055250</a>
+            <div class="rounded-lg bg-petal p-5">
+              <p class="font-bold text-meadow">Location</p>
+              <p class="mt-1 text-sm leading-6 text-ink/70">Pampore, Kashmir (National Highway), Jammu & Kashmir, India</p>
+            </div>
+            <div class="rounded-lg bg-petal p-5">
+              <p class="font-bold text-meadow">Collaborations</p>
+              <p class="mt-1 text-sm leading-6 text-ink/70">DM for collaborations, gifting, brand partnerships, and women-led enterprise opportunities.</p>
+            </div>
+          </div>
+        </div>
+        <form id="contactForm" class="reveal rounded-lg border border-honey/20 bg-white p-5 shadow-soft sm:p-8">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="text-sm font-semibold text-meadow">Name<input required name="name" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none transition focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="Your name" /></label>
+            <label class="text-sm font-semibold text-meadow">Email<input required type="email" name="email" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none transition focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="you@example.com" /></label>
+            <label class="text-sm font-semibold text-meadow sm:col-span-2">Phone<input required name="phone" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none transition focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="+91" /></label>
+            <label class="text-sm font-semibold text-meadow sm:col-span-2">Message<textarea required name="message" rows="5" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none transition focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="Tell us what you would like to order or discuss."></textarea></label>
+          </div>
+          <button class="mt-5 w-full rounded-lg bg-honey px-6 py-4 font-bold text-white shadow-glow transition hover:bg-pollen hover:text-ink" type="submit">Send Enquiry</button>
+          <p id="contactStatus" class="mt-4 hidden rounded-lg bg-leaf/10 px-4 py-3 text-sm font-semibold text-meadow">Thank you. Your enquiry is ready. Please continue on WhatsApp for the fastest response.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-honey/20 bg-ink py-12 text-white">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
+      <div class="md:col-span-2">
+        <h2 class="font-display text-3xl">Bee Queen of Kashmir</h2>
+        <p class="mt-3 max-w-md text-sm leading-7 text-white/70">Pure, raw, organic Kashmiri honey and natural care, harvested with pride by a women-led family legacy from Pampore.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-pollen">Quick Links</h3>
+        <div class="mt-3 grid gap-2 text-sm text-white/70">
+          <a href="#story" class="hover:text-pollen">Our Story</a>
+          <a href="#shop" class="hover:text-pollen">Shop</a>
+          <a href="#values" class="hover:text-pollen">Values</a>
+          <a href="#contact" class="hover:text-pollen">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold text-pollen">Connect</h3>
+        <div class="mt-3 grid gap-2 text-sm text-white/70">
+          <a href="https://www.instagram.com/beequeenofkashmir" target="_blank" rel="noopener" class="hover:text-pollen">Instagram</a>
+          <a href="https://wa.me/918082704515" target="_blank" rel="noopener" class="hover:text-pollen">WhatsApp 8082704515</a>
+          <a href="tel:+919622055250" class="hover:text-pollen">Call 9622055250</a>
+        </div>
+      </div>
+    </div>
+    <div class="mx-auto mt-10 max-w-7xl px-4 text-sm text-white/60 sm:px-6 lg:px-8">© <span id="year"></span> Bee Queen of Kashmir. All rights reserved.</div>
+  </footer>
+
+  <a href="https://wa.me/918082704515" target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-lg bg-leaf text-xl text-white shadow-glow transition hover:-translate-y-1" aria-label="WhatsApp Bee Queen of Kashmir">☎</a>
+
+  <div id="cartRoot" class="fixed inset-0 z-50">
+    <div id="cartBackdrop" class="cart-backdrop absolute inset-0 bg-ink/60"></div>
+    <aside class="cart-panel absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-soft">
+      <div class="flex items-center justify-between border-b border-honey/20 p-5">
+        <div>
+          <p id="stepLabel" class="text-xs font-bold uppercase tracking-[0.18em] text-honey">Cart</p>
+          <h2 id="panelTitle" class="font-display text-2xl text-meadow">Your basket</h2>
+        </div>
+        <button id="closeCart" class="rounded-lg border border-honey/30 p-2 transition hover:bg-petal" type="button" aria-label="Close cart">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div id="panelContent" class="no-scrollbar flex-1 overflow-y-auto p-5"></div>
+      <div id="panelFooter" class="border-t border-honey/20 p-5"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed left-1/2 top-24 z-[60] hidden -translate-x-1/2 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white shadow-soft"></div>
+
+  <script>
+    const products = [
+      {
+        id: 'acacia-500',
+        name: 'Kashmir Acacia Honey',
+        size: '500g',
+        price: 449,
+        badge: 'Pure Kashmir',
+        description: 'Light, floral acacia honey from valley bloom, perfect for tea and breakfast.',
+        image: 'https://images.pexels.com/photos/4480158/pexels-photo-4480158.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        id: 'acacia-1kg',
+        name: 'Kashmir Acacia Honey',
+        size: '1kg',
+        price: 799,
+        badge: 'Pure Kashmir',
+        description: 'A family-size jar of smooth raw acacia honey harvested with care.',
+        image: 'https://images.pexels.com/photos/9228574/pexels-photo-9228574.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        id: 'multifloral',
+        name: 'Multi-Floral Raw Honey',
+        size: '500g',
+        price: 399,
+        badge: 'Pure Kashmir',
+        description: 'Naturally aromatic honey gathered from seasonal Kashmiri flowers.',
+        image: 'https://images.unsplash.com/photo-1568657704598-602700bd9694?auto=format&fit=crop&fm=jpg&q=80&w=900'
+      },
+      {
+        id: 'comb-honey',
+        name: 'Comb Honey',
+        size: '250g',
+        price: 599,
+        badge: 'Pure Kashmir',
+        description: 'Golden honeycomb for gifting, cheese boards, desserts, and special mornings.',
+        image: 'https://images.pexels.com/photos/8105066/pexels-photo-8105066.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        id: 'wild-forest',
+        name: 'Wild Forest Honey',
+        size: '500g',
+        price: 499,
+        badge: 'Pure Kashmir',
+        description: 'A deep, earthy harvest with bold notes from forest-side floral sources.',
+        image: 'https://images.unsplash.com/photo-1681497275208-c43de38ccbfc?auto=format&fit=crop&fm=jpg&q=80&w=900'
+      },
+      {
+        id: 'turmeric-mask',
+        name: 'Honey & Turmeric Face Mask / Cream',
+        size: '100g',
+        price: 349,
+        badge: 'Natural Care',
+        description: 'A gentle honey-turmeric blend for a fresh, naturally cared-for glow.',
+        image: 'https://images.pexels.com/photos/9106164/pexels-photo-9106164.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        id: 'rose-soap',
+        name: 'Honey & Rose Soap',
+        size: 'Pack of 2',
+        price: 249,
+        badge: 'Natural Care',
+        description: 'Soft rose fragrance with honey-inspired nourishment for daily bathing.',
+        image: 'https://images.unsplash.com/photo-1636846528145-46195929433c?auto=format&fit=crop&fm=jpg&q=80&w=900'
+      },
+      {
+        id: 'lip-balm',
+        name: 'Honey Lip Balm',
+        size: '15g',
+        price: 249,
+        badge: 'Natural Care',
+        description: 'A pocket-friendly balm for soft lips through winter and travel.',
+        image: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&fm=jpg&q=80&w=900'
+      },
+      {
+        id: 'gift-hamper',
+        name: 'Gift Hampers',
+        size: 'Curated box',
+        price: 899,
+        badge: 'Gifting',
+        description: 'A premium Kashmiri honey hamper for weddings, Eid, birthdays, and partners.',
+        image: 'https://images.pexels.com/photos/10819660/pexels-photo-10819660.jpeg?auto=compress&cs=tinysrgb&w=900'
+      }
+    ];
+
+    const cartKey = 'beeQueenKashmirCart';
+    const checkoutKey = 'beeQueenKashmirCheckout';
+    let cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+    let checkout = JSON.parse(localStorage.getItem(checkoutKey) || '{}');
+    let step = 'cart';
+    let orderId = '';
+
+    const productGrid = document.getElementById('productGrid');
+    const cartRoot = document.getElementById('cartRoot');
+    const cartButton = document.getElementById('cartButton');
+    const closeCart = document.getElementById('closeCart');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const panelContent = document.getElementById('panelContent');
+    const panelFooter = document.getElementById('panelFooter');
+    const panelTitle = document.getElementById('panelTitle');
+    const stepLabel = document.getElementById('stepLabel');
+    const cartBadge = document.getElementById('cartBadge');
+    const toast = document.getElementById('toast');
+
+    function money(value) {
+      return '₹' + value.toLocaleString('en-IN');
+    }
+
+    function saveCart() {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartBadge.textContent = count;
+      cartBadge.classList.toggle('hidden', count === 0);
+    }
+
+    function getProduct(id) {
+      return products.find(product => product.id === id);
+    }
+
+    function totals() {
+      const subtotal = cart.reduce((sum, item) => sum + getProduct(item.id).price * item.qty, 0);
+      return { subtotal, total: subtotal };
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function renderProducts() {
+      productGrid.innerHTML = products.map(product => `
+        <article class="reveal group overflow-hidden rounded-lg border border-honey/20 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+          <div class="relative aspect-square overflow-hidden bg-petal">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <span class="absolute left-3 top-3 rounded-lg bg-white/90 px-3 py-1 text-xs font-bold text-meadow shadow-sm">${product.badge}</span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-xl leading-tight text-meadow">${product.name}</h3>
+                <p class="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-honey">${product.size}</p>
+              </div>
+              <strong class="text-lg text-ink">${money(product.price)}</strong>
+            </div>
+            <p class="mt-4 min-h-16 text-sm leading-6 text-ink/70">${product.description}</p>
+            <button data-add="${product.id}" class="mt-5 w-full rounded-lg bg-meadow px-4 py-3 text-sm font-bold text-white transition hover:bg-leaf" type="button">Add to Cart</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      saveCart();
+      renderPanel();
+      showToast(`${getProduct(id).name} added to cart`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(entry => entry.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(entry => entry.id !== id);
+      saveCart();
+      renderPanel();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(entry => entry.id !== id);
+      saveCart();
+      renderPanel();
+    }
+
+    function openCart(nextStep = 'cart') {
+      step = nextStep;
+      cartRoot.classList.add('cart-open');
+      document.body.classList.add('overflow-hidden');
+      renderPanel();
+    }
+
+    function closeCartPanel() {
+      cartRoot.classList.remove('cart-open');
+      document.body.classList.remove('overflow-hidden');
+      step = 'cart';
+      renderPanel();
+    }
+
+    function renderCartStep() {
+      panelTitle.textContent = 'Your basket';
+      stepLabel.textContent = 'Cart';
+      if (!cart.length) {
+        panelContent.innerHTML = `
+          <div class="grid h-full place-items-center text-center">
+            <div>
+              <div class="mx-auto grid h-16 w-16 place-items-center rounded-lg bg-petal text-2xl">✦</div>
+              <h3 class="mt-5 font-display text-2xl text-meadow">Your cart is waiting for honey.</h3>
+              <p class="mt-2 text-sm text-ink/60">Add a jar, skincare pick, or gift hamper to begin.</p>
+            </div>
+          </div>
+        `;
+        panelFooter.innerHTML = `<a href="#shop" id="emptyShop" class="block rounded-lg bg-meadow px-5 py-4 text-center font-bold text-white">Shop Products</a>`;
+        return;
+      }
+
+      panelContent.innerHTML = `
+        <div class="space-y-4">
+          ${cart.map(item => {
+            const product = getProduct(item.id);
+            return `
+              <div class="flex gap-4 rounded-lg border border-honey/20 bg-white p-3 shadow-sm">
+                <img src="${product.image}" alt="${product.name}" class="h-20 w-20 rounded-lg object-cover" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 class="font-bold leading-snug text-meadow">${product.name}</h3>
+                      <p class="text-xs text-ink/60">${product.size} | ${money(product.price)}</p>
+                    </div>
+                    <button data-remove="${product.id}" class="text-xs font-bold text-ink/45 hover:text-red-600" type="button">Remove</button>
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <div class="flex items-center overflow-hidden rounded-lg border border-honey/30">
+                      <button data-qty="${product.id}" data-delta="-1" class="px-3 py-1.5 font-bold hover:bg-petal" type="button">−</button>
+                      <span class="w-9 text-center text-sm font-bold">${item.qty}</span>
+                      <button data-qty="${product.id}" data-delta="1" class="px-3 py-1.5 font-bold hover:bg-petal" type="button">+</button>
+                    </div>
+                    <strong>${money(product.price * item.qty)}</strong>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      const { subtotal, total } = totals();
+      panelFooter.innerHTML = `
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><strong>${money(subtotal)}</strong></div>
+          <div class="rounded-lg bg-petal p-3 text-xs leading-5 text-ink/70">Delivery note: PAN-India home delivery available. Final shipping timelines are confirmed on WhatsApp after checkout.</div>
+          <div class="flex justify-between border-t border-honey/20 pt-3 text-base"><span class="font-bold">Total</span><strong>${money(total)}</strong></div>
+        </div>
+        <button id="checkoutButton" class="mt-5 w-full rounded-lg bg-honey px-5 py-4 font-bold text-white shadow-glow transition hover:bg-pollen hover:text-ink" type="button">Checkout</button>
+      `;
+    }
+
+    function renderCheckoutStep() {
+      panelTitle.textContent = 'Delivery details';
+      stepLabel.textContent = 'Checkout';
+      const { total } = totals();
+      panelContent.innerHTML = `
+        <form id="checkoutForm" class="space-y-4">
+          <label class="block text-sm font-semibold text-meadow">Full Name
+            <input required name="name" value="${checkout.name || ''}" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="Your full name" />
+          </label>
+          <label class="block text-sm font-semibold text-meadow">Phone
+            <input required name="phone" value="${checkout.phone || ''}" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="+91" />
+          </label>
+          <label class="block text-sm font-semibold text-meadow">Address
+            <textarea required name="address" rows="4" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="House, street, city, state">${checkout.address || ''}</textarea>
+          </label>
+          <label class="block text-sm font-semibold text-meadow">PIN Code
+            <input required name="pin" value="${checkout.pin || ''}" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" placeholder="190001" />
+          </label>
+        </form>
+      `;
+      panelFooter.innerHTML = `
+        <div class="mb-4 flex justify-between rounded-lg bg-petal p-4"><span class="font-bold text-meadow">Payable</span><strong>${money(total)}</strong></div>
+        <button form="checkoutForm" class="w-full rounded-lg bg-meadow px-5 py-4 font-bold text-white transition hover:bg-leaf" type="submit">Continue to Payment</button>
+        <button id="backToCart" class="mt-3 w-full rounded-lg border border-meadow px-5 py-3 font-bold text-meadow transition hover:bg-meadow hover:text-white" type="button">Back to Cart</button>
+      `;
+    }
+
+    function renderPaymentStep() {
+      panelTitle.textContent = 'Secure payment';
+      stepLabel.textContent = 'Razorpay-style demo';
+      const { total } = totals();
+      panelContent.innerHTML = `
+        <div class="rounded-lg bg-meadow p-5 text-white shadow-soft">
+          <p class="text-xs uppercase tracking-[0.2em] text-pollen">Bee Queen Checkout</p>
+          <div class="mt-8 flex items-end justify-between">
+            <div>
+              <p class="text-sm text-white/70">Amount</p>
+              <strong class="font-display text-4xl">${money(total)}</strong>
+            </div>
+            <span class="rounded-lg bg-white/15 px-3 py-1 text-xs">Demo Pay</span>
+          </div>
+        </div>
+        <div class="mt-5 rounded-lg bg-petal p-4 text-xs leading-6 text-ink/70">
+          Test card: <strong>4242 4242 4242 4242</strong> | Any future expiry | CVC: <strong>123</strong>. This demo also accepts other test values.
+        </div>
+        <form id="paymentForm" class="mt-5 space-y-4">
+          <label class="block text-sm font-semibold text-meadow">Card Number
+            <input required name="card" inputmode="numeric" value="4242 4242 4242 4242" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" />
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block text-sm font-semibold text-meadow">Expiry
+              <input required name="expiry" value="12/30" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" />
+            </label>
+            <label class="block text-sm font-semibold text-meadow">CVC
+              <input required name="cvc" value="123" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" />
+            </label>
+          </div>
+          <label class="block text-sm font-semibold text-meadow">Name on Card
+            <input required name="cardName" value="${checkout.name || 'Bee Queen Customer'}" class="mt-2 w-full rounded-lg border border-honey/25 px-4 py-3 outline-none focus:border-honey focus:ring-2 focus:ring-honey/20" />
+          </label>
+        </form>
+      `;
+      panelFooter.innerHTML = `
+        <button form="paymentForm" class="w-full rounded-lg bg-honey px-5 py-4 font-bold text-white shadow-glow transition hover:bg-pollen hover:text-ink" type="submit">Pay ${money(total)}</button>
+        <button id="backToCheckout" class="mt-3 w-full rounded-lg border border-meadow px-5 py-3 font-bold text-meadow transition hover:bg-meadow hover:text-white" type="button">Back to Details</button>
+      `;
+    }
+
+    function renderSuccessStep() {
+      panelTitle.textContent = 'Order confirmed';
+      stepLabel.textContent = 'Success';
+      const { total } = totals();
+      const summary = cart.map(item => `${getProduct(item.id).name} x ${item.qty}`).join(', ');
+      const whatsappText = encodeURIComponent(`Order ${orderId} from Bee Queen of Kashmir\nName: ${checkout.name || ''}\nPhone: ${checkout.phone || ''}\nAddress: ${checkout.address || ''}, PIN ${checkout.pin || ''}\nItems: ${summary}\nTotal: ${money(total)}`);
+      panelContent.innerHTML = `
+        <div id="confettiArea" class="relative overflow-hidden rounded-lg bg-petal p-8 text-center">
+          <div class="mx-auto grid h-20 w-20 place-items-center rounded-lg bg-meadow text-3xl text-white">✓</div>
+          <h3 class="mt-6 font-display text-3xl text-meadow">Payment successful</h3>
+          <p class="mt-3 text-sm leading-6 text-ink/70">Thank you for choosing Bee Queen of Kashmir. Your demo order is confirmed and ready to share on WhatsApp.</p>
+          <div class="mt-6 rounded-lg bg-white p-4 text-left shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-honey">Order ID</p>
+            <p class="mt-1 text-xl font-bold text-meadow">${orderId}</p>
+          </div>
+        </div>
+      `;
+      panelFooter.innerHTML = `
+        <a href="https://wa.me/918082704515?text=${whatsappText}" target="_blank" rel="noopener" class="block w-full rounded-lg bg-meadow px-5 py-4 text-center font-bold text-white transition hover:bg-leaf">WhatsApp Share Order</a>
+        <button id="continueShopping" class="mt-3 w-full rounded-lg border border-meadow px-5 py-3 font-bold text-meadow transition hover:bg-meadow hover:text-white" type="button">Continue Shopping</button>
+      `;
+      launchConfetti();
+    }
+
+    function renderPanel() {
+      if (step === 'checkout') renderCheckoutStep();
+      if (step === 'payment') renderPaymentStep();
+      if (step === 'success') renderSuccessStep();
+      if (step === 'cart') renderCartStep();
+    }
+
+    function launchConfetti() {
+      const area = document.getElementById('confettiArea');
+      if (!area) return;
+      const colors = ['#D9A21B', '#F7C948', '#285A3A', '#3F7B4F', '#FFFFFF'];
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = '50%';
+        piece.style.top = '35px';
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--x', `${Math.random() * 320 - 160}px`);
+        piece.style.setProperty('--y', `${Math.random() * 220 + 70}px`);
+        piece.style.animationDelay = `${Math.random() * 120}ms`;
+        area.appendChild(piece);
+        setTimeout(() => piece.remove(), 1400);
+      }
+    }
+
+    document.addEventListener('click', event => {
+      const add = event.target.closest('[data-add]');
+      if (add) addToCart(add.dataset.add);
+
+      const qty = event.target.closest('[data-qty]');
+      if (qty) changeQty(qty.dataset.qty, Number(qty.dataset.delta));
+
+      const remove = event.target.closest('[data-remove]');
+      if (remove) removeItem(remove.dataset.remove);
+
+      if (event.target.id === 'checkoutButton') {
+        if (!cart.length) return showToast('Add a product before checkout');
+        step = 'checkout';
+        renderPanel();
+      }
+      if (event.target.id === 'backToCart') {
+        step = 'cart';
+        renderPanel();
+      }
+      if (event.target.id === 'backToCheckout') {
+        step = 'checkout';
+        renderPanel();
+      }
+      if (event.target.id === 'continueShopping') {
+        cart = [];
+        saveCart();
+        step = 'cart';
+        closeCartPanel();
+        showToast('Cart cleared after demo order');
+      }
+      if (event.target.id === 'emptyShop') {
+        closeCartPanel();
+      }
+    });
+
+    document.addEventListener('submit', event => {
+      if (event.target.id === 'checkoutForm') {
+        event.preventDefault();
+        const data = new FormData(event.target);
+        checkout = Object.fromEntries(data.entries());
+        localStorage.setItem(checkoutKey, JSON.stringify(checkout));
+        step = 'payment';
+        renderPanel();
+      }
+
+      if (event.target.id === 'paymentForm') {
+        event.preventDefault();
+        const payButton = event.submitter;
+        if (payButton) {
+          payButton.disabled = true;
+          payButton.textContent = 'Processing...';
+        }
+        window.setTimeout(() => {
+          orderId = 'BQK-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
+          step = 'success';
+          renderPanel();
+        }, 900);
+      }
+
+      if (event.target.id === 'contactForm') {
+        event.preventDefault();
+        document.getElementById('contactStatus').classList.remove('hidden');
+        showToast('Enquiry noted for demo');
+      }
+    });
+
+    cartButton.addEventListener('click', () => openCart('cart'));
+    closeCart.addEventListener('click', closeCartPanel);
+    cartBackdrop.addEventListener('click', closeCartPanel);
+
+    document.getElementById('menuButton').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    observeReveals();
+    updateBadge();
+    renderPanel();
+  </script>
+</body>
+</html>
